@@ -307,30 +307,3 @@ AB 实验设计
 实验周期 30 天，结束后通过独立样本 t 检验发现：响应时间降低 52%（p<0.001），满意度提升 0.4 分（p<0.05），NPS 提升 15 个百分点
 
 该结论直接支撑业务决策：将智能分派系统全量上线
-
-常见问题
-Q: 数据生成太慢怎么办？
-A: 可在 generate_data_v3.py 中将 NUM_DAYS 或 NUM_EMPLOYEES 调小，或使用多进程批量生成。
-
-Q: 导入 ODS 时出现字符编码错误？
-A: 确保 MySQL 数据库字符集为 utf8mb4，并在连接字符串中添加 charset=utf8mb4。
-
-Q: Streamlit 页面报错 missing ScriptRunContext？
-A: 必须使用 streamlit run app.py 命令启动，不能直接运行 python app.py。
-
-Q: 回归分析中某些变量不显著？
-A: 属于正常现象，可根据 p 值剔除无关变量，重新拟合模型。
-
-Q: 如何调整 AB 实验参数？
-A: 修改 generate_data_v3.py 中实验组的响应时间分布参数，重新生成数据即可。
-
-改进方向
-引入实时数据流（Kafka）替代静态 CSV 模拟
-
-使用 Airflow 编排 ETL 任务调度
-
-部署 Streamlit 到服务器，供团队访问
-
-增加更多机器学习模型（如 XGBoost 预测员工流失概率）
-
-本项目为数据科学/数据分析岗位求职作品集核心项目，如需源码讲解或进一步完善，欢迎提交 Issue 或邮件联系。祝你面试成功！ 🚀
